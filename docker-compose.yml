@@ -1,0 +1,13 @@
+services:
+  redis:
+    image: redis:7-alpine
+  shortener:
+    build: .
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY first}
+    volumes: ["data:/data"]
+    ports: ["8001:8001"]
+    depends_on: [redis]
+volumes:
+  data:
